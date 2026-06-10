@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Customer List</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            padding:40px;
+        }
+
+        .container{
+            width:90%;
+            margin:auto;
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2{
+            margin-bottom:20px;
+            color:#333;
+        }
+
+        .add-btn{
+            display:inline-block;
+            margin-bottom:20px;
+            padding:10px 18px;
+            background:#007bff;
+            color:white;
+            text-decoration:none;
+            border-radius:5px;
+            transition:0.3s;
+        }
+
+        .add-btn:hover{
+            background:#0056b3;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+        table th{
+            background:#007bff;
+            color:white;
+            padding:12px;
+            text-align:left;
+        }
+
+        table td{
+            padding:12px;
+            border-bottom:1px solid #ddd;
+        }
+
+        table tr:hover{
+            background:#f1f1f1;
+        }
+
+        .edit-btn{
+            color:#28a745;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        .delete-btn{
+            color:red;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        .action-links a{
+            margin-right:10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Customer List</h2>
+
+    <a href="/customers/new" class="add-btn">+ Add Customer</a>
+
+    <table>
+
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Actions</th>
+        </tr>
+
+        <tr th:each="c : ${customers}">
+            <td th:text="${c.id}"></td>
+            <td th:text="${c.name}"></td>
+            <td th:text="${c.email}"></td>
+
+            <td class="action-links">
+
+                <a th:href="@{/customers/edit/{id}(id=${c.id})}"
+                   class="edit-btn">
+                    Edit
+                </a>
+
+                <a th:href="@{/customers/delete/{id}(id=${c.id})}"
+                   class="delete-btn">
+                    Delete
+                </a>
+
+            </td>
+
+        </tr>
+
+    </table>
+
+</div>
+
+</body>
+</html>

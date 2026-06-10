@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Add Customer</title>
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:#f4f6f9;
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .container{
+            width:420px;
+            background:white;
+            padding:30px;
+            border-radius:12px;
+            box-shadow:0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2{
+            text-align:center;
+            margin-bottom:25px;
+            color:#333;
+        }
+
+        .form-group{
+            margin-bottom:18px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:8px;
+            font-weight:bold;
+            color:#555;
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            border:1px solid #ccc;
+            border-radius:6px;
+            font-size:15px;
+        }
+
+        input:focus{
+            outline:none;
+            border-color:#007bff;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:#007bff;
+            color:white;
+            border:none;
+            border-radius:6px;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#0056b3;
+        }
+
+        .back-link{
+            display:block;
+            text-align:center;
+            margin-top:15px;
+            text-decoration:none;
+            color:#007bff;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Edit Customer</h2>
+
+   <h2>Edit Customer</h2>
+
+<form th:action="@{/customers/update/{id}(id=${customer.id})}" method="post">
+
+  Name:
+  <input type="text" name="name" th:value="${customer.name}" />
+  <br><br>
+
+  Email:
+  <input type="text" name="email" th:value="${customer.email}" />
+  <br><br>
+
+  Phone:
+  <input type="text" name="phone" th:value="${customer.phone}" />
+  <br><br>
+
+  Address:
+  <input type="text" name="address" th:value="${customer.address}" />
+  <br><br>
+
+  <button type="submit">Update</button>
+
+</form>
+
+    <a href="/customers" class="back-link">
+        ← Back to Customer List
+    </a>
+
+</div>
+
+</body>
+</html>
